@@ -7,11 +7,28 @@ void drawAxes () {
   strokeWeight(1);
   textAlign(CENTER);
   textSize(18);
+  pushStyle();
+  fill(0, 200);
   text ("Games played of solo queue 2v2", (1050-60)/2 + 60, 680);
+  popStyle();
+  textSize(18);
+  //pushStyle();
+  //textSize(20);
+  //fill(160, 60, 80);
+  //text("Start by hovering over a point!", width/2, 60);
+  //popStyle();
+  pushStyle();
+  tint(255, 210);
+  image(gc3, 0, 490, 60, 50);
+  image(ssl1, 0, 340, 60, 50);
+  popStyle();
   pushMatrix();
-  translate(30, 640 - (640 - 40)/2);
+  translate(20, 560 - (640 - 40)/2);
   rotate(-PI/2);
+  pushStyle();
+  fill(0, 200);
   text ("Teammate's peak MMR", 0, 0);
+  popStyle();
   popMatrix();
 }
 
@@ -21,26 +38,33 @@ void drawKey() {
   strokeWeight(2);
   rect (950, 50, 140, 70);
   strokeWeight(1);
-  stroke(#F59CEF);
+  stroke(100, 200, 80);
   fill (50);
-  circle(967, 72, 10);
-  fill (0);
+  circle(970, 72, 10);
+  stroke(200, 100, 80);
+  circle(1020, 72, 10);
+  fill (0, 200);
   noStroke();
   textAlign(CENTER);
   textSize(12);
-  text("Teammate MMR", 1015, 75);
+  text("Win", 990, 75);
+  text("Loss", 1040, 75);
   fill(#FA9092);
   strokeWeight(2);
   stroke(#FA9092);
   line(960, 95, 974, 95);
-  fill(0);
+  fill(0, 200);
   textSize(10);
   text("Average teammate MMR", 1030, 97);
 }
 
-void plotPoints(float a, float b, boolean c) {
+void plotPoints(float a, float b, boolean c, boolean d) {
   strokeWeight(1);
-  stroke(#F59CEF);
+  if (d == true) {
+    stroke(100, 200, 80);
+  } else {
+    stroke(200, 100, 80);
+  }
   if (c == false) {
     fill (50);
   }
@@ -56,20 +80,20 @@ void drawAverage(float a) {
 void drawGridY (float a, float b) {
   textSize(12);
   textAlign(LEFT, CENTER);
-  stroke(150, 40);
+  stroke(150, 60);
   line(60, a, 1050, a);
-  fill(70);
+  fill(0, 200);
   strokeWeight(2);
   text(int(b), 30, a);
 }
 
 void drawGridX (int a, int b) {
   textSize(12);
-  fill (50);
+  fill (0, 200);
   textAlign(CENTER, TOP);
   float xPos = map(a, 0, b, 60, 1050);
 
-  stroke(150, 40);
+  stroke(150, 60);
   line(xPos, 40, xPos, 640);
 
   text("Game " + a, xPos, 650);

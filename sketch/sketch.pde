@@ -1,24 +1,37 @@
-import com.barneycodes.spicytext.*;
-
 Table data;
 PImage Mannfield;
+PImage vertGradient;
+//PImage vertGrad1;
+//PImage vert3;
 PGraphics pg;
-PImage ssl;
+//PImage ssl;
 PImage ssl1;
 PImage gc3;
 PImage gc2;
+boolean checkHover = false;
 
 void setup () {
   size (1100, 700);
   data = loadTable ("datapts5.csv", "header");
-  Mannfield = loadImage("Mannfield1.jpg");
+  Mannfield = loadImage("Mannfield.jpg");
+  Mannfield.resize(1100, 700);
+  vertGradient = loadImage("vertGradient.jpg");
+  vertGradient.resize(1100, 700);
+  //vertGrad1 = loadImage("vertGrad1.jpg");
+  //vertGrad1.resize(1100, 700);
+  //vert3 = loadImage("vert2.jpg");
+  //vert3.resize(1100, 700);
   pg = createGraphics(1100, 700);
   pg.beginDraw();
-  pg.background(#F2F7FF);
+  pg.background(255);
+  pg.tint(255, 50);
+  //pg.image(vertGradient, 0, 0);
+  //pg.image(vertGrad1, 0, 0);
+  pg.image(vertGradient, 0, 0);
   pg.tint(255, 60);
   pg.image(Mannfield, 0, 0);
   pg.endDraw();
-  ssl = loadImage("ssl.jpg");
+  //ssl = loadImage("ssl.jpg");
   ssl1 = loadImage("ssl1.png");
   gc3 = loadImage("gc3.png");
   gc2 = loadImage("gc2.png");
@@ -54,6 +67,11 @@ void draw () {
     float mapMmr = map(teamMmr, 1600, 2200, 640, 40);
     float mapGames = map(i, 0, data.getRowCount()-1, 90, 1030);
     boolean isInside = false;
+    String checkWin = row.getString(4);
+    boolean winLoss = false;
+    if (checkWin.equals("W")) {
+      winLoss = true;
+    }
     if (dist(mouseX, mouseY, mapGames, mapMmr) <= 5) {
       if (teamMmr < 1875) {
         fill(gcHover);
@@ -61,8 +79,31 @@ void draw () {
         fill (sslHover);
       }
       isInside = true;
+      checkHover = true;
     }
-    plotPoints(mapGames, mapMmr, isInside);
+    plotPoints(mapGames, mapMmr, isInside, winLoss);
+  }
+  int rectTitleY = 75;
+  if (checkHover) {
+    rectTitleY = 45;
+  }
+  pushStyle();
+  textSize(30);
+  textAlign(CENTER);
+  fill(0, 200);
+  text ("Dear Data: Rocket League MMR Visualisation", width/2, 75);
+  fill(230, 40);
+  strokeWeight(4);
+  stroke(180, 40, 120, 50);
+  rect(265, 45, 570, rectTitleY);
+  popStyle();
+  if (!checkHover) {
+    pushStyle();
+    textSize(20);
+    textAlign(CENTER);
+    fill(180, 40, 120, 200);
+    text("Start by hovering over a point!", width/2, 110);
+    popStyle();
   }
   float averageMmr = sum/totalData;
   float avgY = map(averageMmr, 1600, 2200, 640, 40);
@@ -72,10 +113,10 @@ void draw () {
     float teamMmr = row.getInt(1);
     float mapMmr = map(teamMmr, 1600, 2200, 640, 40);
     float mapGames = map(i, 0, data.getRowCount()-1, 90, 1030);
-    color gcRect = color(220, 20, 40, 170);
+    color gcRect = color(200, 20, 40, 130);
     color gcStroke = color(0);
     color gcText = color(247, 220, 216);
-    color sslRect = color(230, 30, 80, 170);
+    color sslRect = color(230, 30, 80, 130);
     color sslStroke = color(0);
     color sslText = color(227, 200, 224);
     color sslName = color(#ED88D1);
@@ -103,12 +144,12 @@ void draw () {
         popStyle();
       } else if (teamMmr >= 1715) {
         pushStyle();
-        tint(150);
+        tint(150, 120, 110);
         image(gc3, rectX + 15, rectY - 17.5, 220, 170);
         popStyle();
       } else {
         pushStyle();
-        tint(150);
+        tint(150, 120, 110);
         image(gc2, rectX + 15, rectY - 17.5, 220, 170);
         popStyle();
       }
