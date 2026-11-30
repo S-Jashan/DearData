@@ -10,13 +10,6 @@ void drawAxes () {
   pushStyle();
   fill(0, 200);
   text ("Games played of solo queue 2v2", (1050-60)/2 + 60, 680);
-  popStyle();
-  textSize(18);
-  //pushStyle();
-  //textSize(20);
-  //fill(160, 60, 80);
-  //text("Start by hovering over a point!", width/2, 60);
-  //popStyle();
   pushStyle();
   tint(255, 210);
   image(gc3, 0, 490, 60, 50);
@@ -25,8 +18,6 @@ void drawAxes () {
   pushMatrix();
   translate(20, 560 - (640 - 40)/2);
   rotate(-PI/2);
-  pushStyle();
-  fill(0, 200);
   text ("Teammate's peak MMR", 0, 0);
   popStyle();
   popMatrix();
@@ -39,34 +30,37 @@ void drawKey() {
   rect (950, 50, 140, 70);
   strokeWeight(1);
   stroke(100, 200, 80);
-  fill (50);
+  fill (0);
   circle(970, 72, 10);
   stroke(200, 100, 80);
   circle(1020, 72, 10);
   fill (0, 200);
-  noStroke();
   textAlign(CENTER);
   textSize(12);
   text("Win", 990, 75);
   text("Loss", 1040, 75);
+  textSize(10);
+  text("Average teammate MMR", 1030, 97);
   fill(#FA9092);
   strokeWeight(2);
   stroke(#FA9092);
   line(960, 95, 974, 95);
-  fill(0, 200);
-  textSize(10);
-  text("Average teammate MMR", 1030, 97);
 }
 
-void plotPoints(float a, float b, boolean c, boolean d) {
-  strokeWeight(1);
-  if (d == true) {
-    stroke(100, 200, 80);
+void plotPoints(float a, float b, boolean c, TableRow d) {
+  String checkWin = d.getString(4);
+  boolean winLoss = false;
+  if (checkWin.equals("W")) {
+    winLoss = true;
+  }
+  strokeWeight(2);
+  if (winLoss) {
+    stroke(100, 200, 80, 180);
   } else {
-    stroke(200, 100, 80);
+    stroke(200, 100, 80, 180);
   }
   if (c == false) {
-    fill (50);
+    fill (0);
   }
   circle(a, b, 10);
 }
@@ -92,9 +86,40 @@ void drawGridX (int a, int b) {
   fill (0, 200);
   textAlign(CENTER, TOP);
   float xPos = map(a, 0, b, 60, 1050);
-
   stroke(150, 60);
   line(xPos, 40, xPos, 640);
-
   text("Game " + a, xPos, 650);
+}
+
+void drawTitle (boolean a) {
+  int rectTitleY = 75;
+  if (a) {
+    rectTitleY = 45;
+  }
+  pushStyle();
+  fill(230, 40);
+  strokeWeight(4);
+  stroke(180, 40, 120, 50);
+  rect(265, 45, 570, rectTitleY);
+  textSize(30);
+  textAlign(CENTER);
+  fill(0);
+  text ("Dear Data: Rocket League MMR Visualisation", width/2, 75);
+  popStyle();
+  if (!checkHover) {
+    pushStyle();
+    textAlign(CENTER);
+    textSize(20);
+    fill(180, 40, 120, 200);
+    text("Start by hovering over a point!", width/2, 110);
+    popStyle();
+  }
+}
+
+void fillText (float a, color b, color c) {
+  if (a < 1875) {
+    fill(b);
+  } else {
+    fill (c);
+  }
 }
