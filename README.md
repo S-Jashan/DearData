@@ -15,12 +15,11 @@
 
 ### My data visualisation
 
-- I am still finishing my data **collection**, so I have not finalised my idea for how I will visualise my data.
-- However, my current plan is to show a **graph** of MMR against days into the competitive season, where the viewer is able to **interact** by hovering over data points to bring up an **on-screen interface** showing attributes of each data (Points differece, Win or Loss etc.)
+- I have displayed a **graph** of MMR against games played, where the viewer is able to **interact** by hovering over each game to bring up an **on-screen interface** showing attributes of each game (teammate's name, points difference, win or loss, etc.)
 
 ## ⚽ Context
 
-Of course, if **Rocket League** is a completely **new** topic to you, many ideas I bring up may not make sense to you.
+If **Rocket League** is a completely **new** topic to you, then many ideas I bring up may not make sense to you.
 
 - I plan to create a small, concise word **document** providing context on the **ranked system** and how it works in Rocket League. I will link this in my README and in my repository.
 
