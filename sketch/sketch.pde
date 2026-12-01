@@ -6,6 +6,7 @@ PImage ssl1;
 PImage gc3;
 PImage gc2;
 boolean checkHover = false;
+
 GameData[] games;
 
 void setup () {
@@ -15,6 +16,11 @@ void setup () {
   Mannfield.resize(1100, 700);
   vertGradient = loadImage("vertGradient.jpg");
   vertGradient.resize(1100, 700);
+  ssl1 = loadImage("ssl1.png");
+  gc3 = loadImage("gc3.png");
+  gc2 = loadImage("gc2.png");
+
+  // Pre-render background images to prevent frame drops
   pg = createGraphics(1100, 700);
   pg.beginDraw();
   pg.background(255);
@@ -23,9 +29,8 @@ void setup () {
   pg.tint(255, 60);
   pg.image(Mannfield, 0, 0);
   pg.endDraw();
-  ssl1 = loadImage("ssl1.png");
-  gc3 = loadImage("gc3.png");
-  gc2 = loadImage("gc2.png");
+
+  // Create a new object for every row of data, with attributes
   int totalData = data.getRowCount();
   games = new GameData[totalData];
   for (int i = 0; i < totalData; i++) {
@@ -35,8 +40,11 @@ void setup () {
 
 void draw () {
   image(pg, 0, 0);
+
   drawAxes();
   drawKey();
+
+  // Draw graph gridlines
   float sum = 0;
   int totalData = games.length;
   float stepSize = 100;
@@ -48,14 +56,20 @@ void draw () {
   for (int i = 0; i < totalData; i += gameInterval) {
     drawGridX (i, totalData);
   }
+
+  // Plot points for each object
   for (int i = 0; i < totalData; i++) {
     sum += games[i].teamMmr;
     games[i].drawPoint();
   }
+
+
   drawTitle(checkHover);
   float averageMmr = sum / totalData;
   float avgY = map(averageMmr, 1600, 2200, 640, 40);
   drawAverage(avgY);
+
+  // Display a card for each object when hovered
   for (int i = 0; i < totalData; i++) {
     games[i].drawInterface();
   }

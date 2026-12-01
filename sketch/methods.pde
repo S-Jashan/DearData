@@ -47,6 +47,7 @@ void drawKey() {
   line(960, 95, 974, 95);
 }
 
+// Called by GameData objects to draw each point
 void plotPoints(float a, float b, boolean c, String d) {
   boolean winLoss = false;
   if (d.equals("W")) {
@@ -115,10 +116,11 @@ void drawTitle (boolean a) {
   }
 }
 
+// Sets fill colour according to MMR
 void fillColour (float a, color b, color c) {
   if (a < 1875) {
     fill(b);
   } else {
     fill (c);
   }
-}in
+}

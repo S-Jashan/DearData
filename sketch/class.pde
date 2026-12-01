@@ -1,3 +1,4 @@
+// GameData class encodes each game with its attributes
 class GameData {
   String name;
   float teamMmr;
@@ -7,7 +8,6 @@ class GameData {
   int daysInSeason;
   float mapMmr;
   float mapGames;
-
   color gcHover = color(#F57E60);
   color sslHover = color(#F560AB);
   color gcRect = color(200, 20, 40, 130);
@@ -38,6 +38,7 @@ class GameData {
   int hoverStart = 0;
   boolean wasHovered = false;
 
+  // Draws the individual game's data point
   void drawPoint() {
     boolean isInside = false;
     if (isHovered()) {
@@ -56,6 +57,7 @@ class GameData {
     plotPoints(mapGames, mapMmr, isInside, winResult);
   }
 
+  // Displays additional game information when hovered
   void drawInterface() {
     if (isHovered()) {
       int rectY = mouseY + 17;
