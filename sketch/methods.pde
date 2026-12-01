@@ -47,10 +47,9 @@ void drawKey() {
   line(960, 95, 974, 95);
 }
 
-void plotPoints(float a, float b, boolean c, TableRow d) {
-  String checkWin = d.getString(4);
+void plotPoints(float a, float b, boolean c, String d) {
   boolean winLoss = false;
-  if (checkWin.equals("W")) {
+  if (d.equals("W")) {
     winLoss = true;
   }
   strokeWeight(2);
@@ -116,10 +115,10 @@ void drawTitle (boolean a) {
   }
 }
 
-void fillText (float a, color b, color c) {
+void fillColour (float a, color b, color c) {
   if (a < 1875) {
     fill(b);
   } else {
     fill (c);
   }
-}
+}in
