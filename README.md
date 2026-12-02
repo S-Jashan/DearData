@@ -10,8 +10,6 @@
 ### Why this topic interests me
 
 - I decided to focus my data collection around Rocket League because I have put many hours into this game and I am **passionate** to **improve** at it. Playing Rocket League is a hobby that I enjoy, and I was interested to study the **ranks** of my teammates that I come across. 
-- This data collection process allowed me to notice that I get the opportunity to play with much **higher ranked** players, and sometimes I have to play with much lower ranked players. Getting a higher ranked player on my team does not always equate to a **win**; the opposing team will usually have one higher ranked player, and my own **skill** influences this too.
-- The biggest complaint of many Rocket League players is that their **teammates** are **holding them back** from ranking up. Through my data collection, I wanted to make it visible that your teammates are **not** always the **issue**.
 
 ### My data visualisation
 
