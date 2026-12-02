@@ -78,6 +78,6 @@ void draw () {
 void keyPressed() {
   if (key == 's' || key == 'S') {
     save("sketchPicture.jpg");
-    println("Saved screenshot with active tooltip.");
+    println("Saved screenshot.");
   }
 }
