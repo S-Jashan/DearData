@@ -4,16 +4,16 @@
 
 ### What I am collecting data about
 
-- I am recording the **peak MMR** of my **Rocket League** competitive solo queue 2v2 **teammates**. As the **competitive season** progresses, I run into teammates with varying MMRs, as higher ranked players gain more MMR and the leaderboards become more spread out.
-- In addition to recording my teammates' peak MMR, I am also recording **interesting observations** related to the match/my teammate, including: *Points difference, Win or Loss, Cool tags, etc*.
+- I am recording the peak **MMR** of my **Rocket League** competitive solo queue 2v2 **teammates**. As the competitive **season** progresses, I run into teammates with varying MMRs, as higher ranked players gain more MMR and the leaderboards become more spread out.
+- In addition to recording my teammates' peak MMR, I am recording additional **observations** related to each match and its corresponding teammate, including: *Points difference, Win or Loss, Cool tags, etc*.
 
 ### Why this topic interests me
 
-- I decided to focus my data collection around Rocket League because I have put many hours into this game and I am **passionate** to **improve** at it. Playing Rocket League is a hobby that I enjoy, and I was interested to study the **ranks** of my teammates that I come across. 
+- I decided to focus my data collection around Rocket League because I have put many hours into this game and I am **passionate** to improve at it. Playing Rocket League is a hobby that I **enjoy**, and I was interested to study the **ranks** of my teammates that I come across. 
 
 ### My data visualisation
 
-- I have displayed a **graph** of MMR against games played, where the viewer is able to **interact** by hovering over each game to bring up an **on-screen interface** showing attributes of each game (teammate's name, points difference, win or loss, etc.)
+- I have displayed a **graph** of MMR against games played, where the viewer is able to **interact** by hovering over each game to bring up a **player card** showing information of the player and corresponding game.
 <!-- 
 ## ⚽ Context
 
@@ -26,4 +26,4 @@ If **Rocket League** is a completely **new** topic to you, then many ideas I bri
 **Thank you** to 
 [Rocket League Tracker](https://rocketleague.tracker.network/)
 for making this data collection possible. 
-> *I used this website to check the peak **MMR** of all my **teammates** included in this project. If you are interested, here is [my own tracker](https://rocketleague.tracker.network/rocket-league/profile/steam/76561198254333982/overview), showing **my** current and peak **MMR**.*
+> *I used this website to check the peak **MMR** of all my **teammates** included in this project. If you are interested, here is [my own tracker](https://rocketleague.tracker.network/rocket-league/profile/steam/76561198254333982/overview), showing my current and peak **MMR**.*
