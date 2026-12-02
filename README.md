@@ -1,5 +1,7 @@
 # 📋 Dear Data
 
+![Interactive MMR graph](sketch/sketchPicture.jpg)
+
 ## 🌟 About
 
 ### What I am collecting data about
