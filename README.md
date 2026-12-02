@@ -16,12 +16,12 @@
 ### My data visualisation
 
 - I have displayed a **graph** of MMR against games played, where the viewer is able to **interact** by hovering over each game to bring up an **on-screen interface** showing attributes of each game (teammate's name, points difference, win or loss, etc.)
-
+<!-- 
 ## ⚽ Context
 
 If **Rocket League** is a completely **new** topic to you, then many ideas I bring up may not make sense to you.
 
-- I plan to create a small, concise word **document** providing context on the **ranked system** and how it works in Rocket League. I will link this in my README and in my repository.
+- I plan to create a small, concise word **document** providing context on the **ranked system** and how it works in Rocket League. I will link this in my README and in my repository. -->
 
 ## 📎 Credits
 
